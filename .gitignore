@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Dataset & Large Artifacts (do not commit raw dataset or local DBs)
+data/raw/*.csv
+data/raw/*.zip
+mlruns/
+mlartifacts/
+*.db
+*.sqlite
+*.sqlite3
+
+# Models (keep metadata json, ignore large binary pickles if desired, or track small ones)
+# Note: Keeping models/*.joblib ignored by default; train.py regenerates them
+models/*.joblib
+models/*.pkl
+
+# Secrets & Env
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/.terraform.lock.hcl
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

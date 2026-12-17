@@ -1,0 +1,52 @@
+{
+  "file_path": "data\\raw\\creditcard.csv",
+  "file_size_mb": 143.84,
+  "rows": 284807,
+  "columns": 31,
+  "column_names": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount",
+    "Class"
+  ],
+  "total_missing_values": 0,
+  "duplicate_rows": 1081,
+  "class_distribution": {
+    "legitimate_0": 284315,
+    "fraudulent_1": 492,
+    "fraud_percentage": 0.1727
+  },
+  "amount_stats": {
+    "min": 0.0,
+    "median": 22.0,
+    "mean": 88.3496,
+    "max": 25691.16
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": true,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 100,
+      "title": "A. Transaction Monitoring (Live Inference)",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "unit": "short" } },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
+      "id": 1,
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "sum(fraud_predictions_total) or vector(0)", "refId": "A" }],
+      "title": "Total Prediction Requests",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "green", "value": null }, { "color": "red", "value": 1 }] },
+          "unit": "short"
+        }
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 1 },
+      "id": 2,
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "sum(fraud_predictions_total{outcome=\"Fraudulent\"}) or vector(0)", "refId": "A" }],
+      "title": "Fraud Predictions",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "green", "value": null }] },
+          "unit": "short"
+        }
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 1 },
+      "id": 3,
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "sum(fraud_predictions_total{outcome=\"Legitimate\"}) or vector(0)", "refId": "A" }],
+      "title": "Legitimate Predictions",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [{ "color": "green", "value": null }, { "color": "orange", "value": 5 }, { "color": "red", "value": 20 }] },
+          "unit": "percent"
+        }
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 1 },
+      "id": 4,
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "(sum(fraud_predictions_total{outcome=\"Fraudulent\"}) / clamp_min(sum(fraud_predictions_total), 1)) * 100", "refId": "A" }],
+      "title": "Fraud Prediction %",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ops" } },
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 5 },
+      "id": 5,
+      "targets": [
+        { "expr": "rate(fraud_predictions_total{outcome=\"Fraudulent\"}[1m])", "legendFormat": "Fraudulent / sec", "refId": "A" },
+        { "expr": "rate(fraud_predictions_total{outcome=\"Legitimate\"}[1m])", "legendFormat": "Legitimate / sec", "refId": "B" }
+      ],
+      "title": "Transaction Prediction Activity Over Time",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 12 },
+      "id": 101,
+      "title": "B. Model Performance (Offline Test Set Evaluation Metrics)",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "decimals": 4, "max": 1, "min": 0, "unit": "none" } },
+      "gridPos": { "h": 4, "w": 5, "x": 0, "y": 13 },
+      "id": 6,
+      "targets": [{ "expr": "max(fraud_model_precision)", "refId": "A" }],
+      "title": "Precision (Offline Test)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "decimals": 4, "max": 1, "min": 0, "unit": "none" } },
+      "gridPos": { "h": 4, "w": 5, "x": 5, "y": 13 },
+      "id": 7,
+      "targets": [{ "expr": "max(fraud_model_recall)", "refId": "A" }],
+      "title": "Recall (Offline Test)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "decimals": 4, "max": 1, "min": 0, "unit": "none" } },
+      "gridPos": { "h": 4, "w": 5, "x": 10, "y": 13 },
+      "id": 8,
+      "targets": [{ "expr": "max(fraud_model_f1_score)", "refId": "A" }],
+      "title": "F1-Score (Offline Test)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "decimals": 4, "max": 1, "min": 0, "unit": "none" } },
+      "gridPos": { "h": 4, "w": 5, "x": 15, "y": 13 },
+      "id": 9,
+      "targets": [{ "expr": "max(fraud_model_roc_auc)", "refId": "A" }],
+      "title": "ROC-AUC (Offline Test)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "none" } },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 13 },
+      "id": 10,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "textMode": "name" },
+      "targets": [{ "expr": "fraud_model_version_info", "legendFormat": "{{model_name}} v{{version}}", "refId": "A" }],
+      "title": "Active Model Version",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 17 },
+      "id": 102,
+      "title": "C. API Monitoring (FastAPI Service)",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 18 },
+      "id": 11,
+      "targets": [{ "expr": "sum(fraud_api_requests_total) or vector(0)", "refId": "A" }],
+      "title": "Total API Requests",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps" } },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 18 },
+      "id": 12,
+      "targets": [{ "expr": "sum(rate(fraud_api_requests_total[1m])) or vector(0)", "refId": "A" }],
+      "title": "Requests / Second",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 18 },
+      "id": 13,
+      "targets": [{ "expr": "sum(fraud_api_errors_total) or vector(0)", "refId": "A" }],
+      "title": "Failed Requests",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [{ "options": { "0": { "color": "red", "text": "DOWN" }, "1": { "color": "green", "text": "UP" } }, "type": "value" }]
+        }
+      },
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 18 },
+      "id": 14,
+      "targets": [{ "expr": "max(fraud_api_up)", "refId": "A" }],
+      "title": "API Availability",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 22 },
+      "id": 15,
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum(rate(fraud_api_request_duration_seconds_bucket[1m])) by (le))", "legendFormat": "p95 Latency", "refId": "A" },
+        { "expr": "histogram_quantile(0.50, sum(rate(fraud_api_request_duration_seconds_bucket[1m])) by (le))", "legendFormat": "p50 Latency", "refId": "B" }
+      ],
+      "title": "API Response Latency (Seconds)",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 29 },
+      "id": 103,
+      "title": "D. Infrastructure & E. CI/CD Monitoring",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percentunit" } },
+      "gridPos": { "h": 7, "w": 10, "x": 0, "y": 30 },
+      "id": 16,
+      "targets": [
+        { "expr": "sum(rate(container_cpu_usage_seconds_total{id=\"/docker\"}[1m]))", "legendFormat": "Docker Containers", "refId": "A" },
+        { "expr": "sum(rate(container_cpu_usage_seconds_total{id=~\"/docker/.*/kubepods$\"}[1m]))", "legendFormat": "Kubernetes Pods", "refId": "B" },
+        { "expr": "sum(rate(container_cpu_usage_seconds_total{id=\"/\"}[1m]))", "legendFormat": "Docker VM Total", "refId": "C" }
+      ],
+      "title": "Container CPU Utilization",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "gridPos": { "h": 7, "w": 10, "x": 10, "y": 30 },
+      "id": 17,
+      "targets": [
+        { "expr": "container_memory_working_set_bytes{id=\"/docker\"}", "legendFormat": "Docker Containers", "refId": "A" },
+        { "expr": "sum(container_memory_working_set_bytes{id=~\"/docker/.*/kubepods$\"})", "legendFormat": "Kubernetes Pods", "refId": "B" },
+        { "expr": "container_memory_working_set_bytes{id=\"/\"}", "legendFormat": "Docker VM Total", "refId": "C" }
+      ],
+      "title": "Container RAM Utilization",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [{ "options": { "0": { "color": "orange", "text": "IDLE/OFF" }, "1": { "color": "green", "text": "ONLINE" } }, "type": "value" }]
+        }
+      },
+      "gridPos": { "h": 7, "w": 4, "x": 20, "y": 30 },
+      "id": 18,
+      "targets": [{ "expr": "up{job=\"jenkins\"} or vector(0)", "refId": "A" }],
+      "title": "Jenkins CI/CD Status",
+      "type": "stat"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["mlops", "fraud-detection", "prometheus"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "title": "Real-Time Fraud Detection System — MLOps Dashboard",
+  "uid": "fraud-detection-mlops",
+  "version": 1
+}

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fraud-api-config
+  namespace: fraud-detection
+data:
+  MODEL_PATH: "/app/models/fraud_rf_pipeline.joblib"
+  MODEL_METADATA_PATH: "/app/models/model_metadata.json"
+  USE_MLFLOW_REGISTRY: "false"
+  LOG_LEVEL: "info"

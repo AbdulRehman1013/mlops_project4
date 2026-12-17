@@ -1,0 +1,16 @@
+{
+  "accuracy": 0.999383,
+  "precision": 0.884615,
+  "recall": 0.726316,
+  "f1_score": 0.797688,
+  "roc_auc": 0.956659,
+  "confusion_matrix": {
+    "tn": 56642,
+    "fp": 9,
+    "fn": 26,
+    "tp": 69
+  },
+  "test_samples": 56746,
+  "test_fraud_cases": 95,
+  "test_legitimate_cases": 56651
+}

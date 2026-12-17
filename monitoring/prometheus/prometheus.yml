@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "fraud-detection-api"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["192.168.49.2:30088"]
+        labels:
+          service: "fraud-detection-api"
+          env: "local-k8s"
+
+  - job_name: "cadvisor"
+    static_configs:
+      - targets: ["cadvisor:8080"]
+
+  # Optional: enable after installing the Prometheus Metrics plugin in Jenkins
+  # - job_name: "jenkins"
+  #   metrics_path: "/prometheus/"
+  #   static_configs:
+  #     - targets: ["host.docker.internal:8082"]
